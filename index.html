@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周泰山 - 个人作品集</title>
+<style>
+  :root {
+    --bg: #0a0e17;
+    --bg-alt: #0f1520;
+    --surface: #141b26;
+    --surface-hover: #1a2332;
+    --text: #e2e8f0;
+    --text-secondary: #8899b4;
+    --accent: #00e5ff;
+    --accent2: #b347ea;
+    --accent-glow: 0 0 12px rgba(0,229,255,.25);
+    --accent-glow-strong: 0 0 20px rgba(0,229,255,.4);
+    --accent-light: rgba(0,229,255,.1);
+    --border: #1e2a3a;
+    --border-accent: rgba(0,229,255,.2);
+    --shadow: 0 2px 8px rgba(0,0,0,.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,.4);
+    --shadow-glow: 0 0 20px rgba(0,229,255,.08), 0 4px 16px rgba(0,0,0,.5);
+    --radius: 10px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 网格背景 */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      linear-gradient(rgba(0,229,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 60%, transparent 100%);
+  }
+
+  /* ===== 导航栏 ===== */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,23,.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .3s;
+  }
+  .navbar.scrolled { box-shadow: var(--shadow-glow); }
+
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 60px;
+  }
+
+  .nav-logo {
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--accent); letter-spacing: -.5px;
+  }
+
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-secondary);
+    padding: 8px 16px; border-radius: var(--radius-sm);
+    font-size: .9rem; font-weight: 500; transition: all .2s;
+  }
+  .nav-links a:hover { color: var(--accent); background: var(--accent-light); text-shadow: var(--accent-glow); }
+
+  .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--accent); cursor: pointer; }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); border-right: 1px solid var(--border); padding: 8px 0; border-radius: 0 0 var(--radius) var(--radius); }
+    .nav-links.active { display: flex; }
+    .nav-toggle { display: block; }
+  }
+
+  /* ===== 区块通用 ===== */
+  .section { padding: 100px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-title {
+    font-size: 2rem; font-weight: 700; text-align: center;
+    margin-bottom: 12px; letter-spacing: -.5px;
+  }
+  .section-subtitle { text-align: center; color: var(--text-secondary); margin-bottom: 48px; font-size: 1rem; }
+
+  .section-divider {
+    width: 60px; height: 3px; margin: 0 auto 40px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+  }
+
+  /* ===== 个人介绍(Hero) ===== */
+  .hero { padding: 160px 24px 100px; text-align: center; }
+  .hero-avatar-wrap {
+    position: relative; width: 140px; height: 140px; margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-avatar-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent));
+    animation: spin-ring 6s linear infinite;
+    filter: blur(2px) drop-shadow(0 0 10px var(--accent));
+  }
+  .hero-avatar-ring::after {
+    content: ''; position: absolute; inset: 3px; border-radius: 50%;
+    background: var(--bg);
+  }
+  @keyframes spin-ring {
+    to { transform: rotate(360deg); }
+  }
+  .hero-avatar {
+    position: relative; z-index: 2;
+    width: 116px; height: 116px; border-radius: 50%; object-fit: cover;
+    background: radial-gradient(circle at 30% 30%, #2a3450 0%, #0f1520 100%);
+    border: 2px solid rgba(0,229,255,.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: var(--accent); font-weight: 800;
+    user-select: none; letter-spacing: -2px;
+    box-shadow:
+      inset 0 0 20px rgba(0,229,255,.15),
+      0 0 30px rgba(0,229,255,.25),
+      0 0 60px rgba(179,71,234,.15);
+    text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+  }
+  .hero-avatar::before {
+    content: ''; position: absolute; inset: 8px; border-radius: 50%;
+    border: 1px dashed rgba(0,229,255,.25);
+    animation: spin-ring 12s linear infinite reverse;
+  }
+  .hero-school {
+    font-size: .78rem; font-weight: 700;
+    color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .hero-school span { color: var(--accent); text-shadow: 0 0 8px rgba(0,229,255,.4); }
+  .hero h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+  .hero .tagline { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 24px; }
+  .hero .intro-text { max-width: 600px; margin: 0 auto 32px; color: var(--text-secondary); line-height: 1.8; }
+
+  .hero-cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 12px 28px; border-radius: var(--radius-sm);
+    font-size: .95rem; font-weight: 600; text-decoration: none;
+    cursor: pointer; border: none; transition: all .25s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #00e5ff, #00b8d4);
+    color: #0a0e17;
+    box-shadow: 0 0 16px rgba(0,229,255,.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(0,229,255,.45); }
+  .btn-outline {
+    color: var(--accent); border: 1.5px solid var(--accent);
+    box-shadow: inset 0 0 0 0 rgba(0,229,255,.08);
+  }
+  .btn-outline:hover {
+    background: rgba(0,229,255,.1);
+    box-shadow: var(--accent-glow), inset 0 0 12px rgba(0,229,255,.08);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.8rem; }
+    .hero { padding: 140px 24px 80px; }
+  }
+
+  /* ===== 技能标签 ===== */
+  .skills-grid {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  .skill-tag {
+    padding: 8px 20px; border-radius: 20px;
+    font-size: .9rem; font-weight: 500;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: all .25s; cursor: default;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent); color: var(--accent);
+    background: var(--accent-light); transform: translateY(-2px);
+    box-shadow: var(--accent-glow);
+  }
+
+  /* ===== 项目卡片 ===== */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;
+  }
+  .project-card {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--border); overflow: hidden;
+    transition: all .3s; display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--border-accent);
+  }
+  .project-img {
+    width: 100%; height: 200px; object-fit: cover;
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a1030 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; color: #2a4a70;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .project-body { padding: 20px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+  .project-body h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+  .project-body p { color: var(--text-secondary); font-size: .9rem; margin-bottom: 16px; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag {
+    padding: 4px 12px; border-radius: 14px;
+    font-size: .78rem; font-weight: 500;
+    background: rgba(0,229,255,.1); color: var(--accent);
+    border: 1px solid rgba(0,229,255,.15);
+  }
+
+  /* ===== 项目留痕图库 ===== */
+  .trace-gallery {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin: 16px 0 12px;
+  }
+  .trace-gallery a {
+    position: relative; display: block;
+    width: 88px; height: 66px; border-radius: var(--radius-sm);
+    overflow: hidden; border: 1px solid var(--border);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .trace-gallery a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .trace-gallery img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .trace-badge {
+    position: absolute; bottom: 4px; left: 4px;
+    background: rgba(0,0,0,.6); color: #fff;
+    font-size: .65rem; padding: 2px 6px; border-radius: 4px;
+    pointer-events: none;
+  }
+  .trace-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: .85rem; color: var(--accent); font-weight: 500;
+    text-decoration: none; margin-bottom: 12px;
+  }
+  .trace-link:hover { text-decoration: underline; text-shadow: var(--accent-glow); }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px; background: var(--surface);
+    border-radius: var(--radius); border: 1px solid var(--border);
+    transition: all .25s; text-decoration: none; color: inherit;
+  }
+  .contact-item:hover { border-color: var(--border-accent); box-shadow: var(--shadow-glow); }
+  .contact-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .contact-icon.email { background: rgba(0,229,255,.12); color: var(--accent); }
+  .contact-icon.phone { background: rgba(255,152,0,.12); color: #ff9800; }
+  .contact-icon.github { background: rgba(179,71,234,.12); color: var(--accent2); }
+  .contact-icon.wechat { background: rgba(0,230,118,.12); color: #00e676; }
+  .contact-info .label { font-size: .8rem; color: var(--text-secondary); }
+  .contact-info .value { font-size: .95rem; font-weight: 600; }
+
+  /* ===== 页脚 ===== */
+  .footer {
+    text-align: center; padding: 32px 24px;
+    color: var(--text-secondary); font-size: .85rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-alt);
+  }
+
+  /* ===== 淡入动画 ===== */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">ZT</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">&#9776;</button>
+  </div>
+</nav>
+
+<!-- 个人介绍 -->
+<section class="hero fade-in" id="about">
+  <div class="hero-avatar-wrap">
+    <div class="hero-avatar-ring"></div>
+    <div class="hero-avatar" title="佛山大学">佛大</div>
+  </div>
+  <div class="hero-school"><span>FOSHAN</span> UNIVERSITY</div>
+  <h1>周泰山</h1>
+  <p class="tagline">佛山大学物理学专业 · AI × 嵌入式 × 机械 跨界探索者</p>
+  <p class="intro-text">
+    2027届本科毕业生，具备 AI 开发、嵌入式系统、机械设计三大领域的项目实践能力。<br>
+    主导 ESP32 墨水屏便利贴全流程开发、CNN 机器视觉数据处理、3D 打印飞行器制造等项目。<br>
+    曾获国家励志奖学金（两次）及挑战杯省级银奖，热衷于将理论落地为产品。
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">查看项目</a>
+    <a href="#contact" class="btn btn-outline">联系我</a>
+  </div>
+</section>
+
+<!-- 技能标签 -->
+<section class="section fade-in" id="skills">
+  <div class="container">
+    <h2 class="section-title">专业技能</h2>
+    <p class="section-subtitle">持续学习中，不断拓展技术边界</p>
+    <div class="skills-grid">
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">C 语言</span>
+      <span class="skill-tag">ESP32 / ESP32-S3</span>
+      <span class="skill-tag">嵌入式系统</span>
+      <span class="skill-tag">SPI / I2C 通信</span>
+      <span class="skill-tag">机器视觉 / CNN</span>
+      <span class="skill-tag">SolidWorks</span>
+      <span class="skill-tag">3D 打印 (SLA/FDM)</span>
+      <span class="skill-tag">AI 辅助开发</span>
+      <span class="skill-tag">HTML / CSS / JS</span>
+      <span class="skill-tag">数据分析</span>
+      <span class="skill-tag">项目管理</span>
+      <span class="skill-tag">路演汇报</span>
+      <span class="skill-tag">入户调研</span>
+    </div>
+  </div>
+</section>
+
+<!-- 项目展示 -->
+<section class="section fade-in" id="projects">
+  <div class="container">
+    <h2 class="section-title">项目作品</h2>
+    <p class="section-subtitle">横跨 AI、嵌入式、机械、调研四大领域</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-img"><img src="./images/project_eink.png" alt="墨水屏电子便利贴"></div>
+        <div class="project-body">
+          <h3>墨水屏电子便利贴</h3>
+          <p>主导 2.9 寸墨水屏便利贴从选题到成品的全流程开发。横向对比 ESP8266 / ESP32-C3 / S3 等五大芯片方案，确定 ESP32-S3。自学 C 语言，借助 AI 辅助调试，攻克第三方驱动板兼容难题，最终实现 SPI 通信与墨水屏画面成功驱动。</p>
+          <div class="project-tags">
+            <span class="project-tag">ESP32-S3</span>
+            <span class="project-tag">C 语言</span>
+            <span class="project-tag">SPI</span>
+            <span class="project-tag">GxEPD2</span>
+            <span class="project-tag">AI 辅助开发</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img"><img src="./images/project_vision.png" alt="机器视觉与三维重建"></div>
+        <div class="project-body">
+          <h3>机器视觉与三维重建</h3>
+          <p>大一加入计算机视觉实验室，参与基于 CNN 的植物识别与病害检测项目，负责数据采集与预处理。后期深入学习 MVSNet 多视图立体网络，手写论文研读笔记，并与学长协作完成相机标定、稀疏/稠密点云重建流程。</p>
+
+          <div class="trace-gallery">
+            <a href="./images/mvsnet_notes.pdf" target="_blank" rel="noopener" title="MVSNet 手写研读笔记">
+              <img src="./images/mvsnet_thumb.jpg" alt="MVSNet笔记">
+              <span class="trace-badge">笔记</span>
+            </a>
+            <a href="./images/mvs_chat_1.jpg" target="_blank" rel="noopener" title="点云重建沟通记录 1">
+              <img src="./images/mvs_chat_1.jpg" alt="沟通记录1">
+              <span class="trace-badge">沟通</span>
+            </a>
+            <a href="./images/mvs_chat_2.jpg" target="_blank" rel="noopener" title="点云重建沟通记录 2">
+              <img src="./images/mvs_chat_2.jpg" alt="沟通记录2">
+              <span class="trace-badge">沟通</span>
+            </a>
+          </div>
+          <a class="trace-link" href="./images/mvsnet_notes.pdf" target="_blank" rel="noopener">查看 MVSNet 学习笔记 PDF →</a>
+
+          <div class="project-tags">
+            <span class="project-tag">CNN</span>
+            <span class="project-tag">MVSNet</span>
+            <span class="project-tag">三维重建</span>
+            <span class="project-tag">点云</span>
+            <span class="project-tag">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img"><img src="./images/project_3dprint.png" alt="3D打印与飞行器设计制造"></div>
+        <div class="project-body">
+          <h3>3D 打印与飞行器设计制造</h3>
+          <p>作为创始成员参与 3D 打印与飞行器制造探索团队，从零参与实验室搭建与 SolidWorks 建模培训。独立完成飞行器零部件三维建模，基于 SLA 与 FDM 双技术路线完成制造，经历设计-制造-装配-测试完整闭环，项目闯入全国决赛。</p>
+
+          <div class="trace-gallery">
+            <a href="./images/print_building.jpg" target="_blank" rel="noopener" title="飞行器结构制作">
+              <img src="./images/print_building.jpg" alt="结构制作">
+              <span class="trace-badge">制作</span>
+            </a>
+            <a href="./images/print_drone_motor.jpg" target="_blank" rel="noopener" title="飞行器动力与电机系统">
+              <img src="./images/print_drone_motor.jpg" alt="电机系统">
+              <span class="trace-badge">动力</span>
+            </a>
+            <a href="./images/print_parts.jpg" target="_blank" rel="noopener" title="3D 打印零部件">
+              <img src="./images/print_parts.jpg" alt="打印件">
+              <span class="trace-badge">打印件</span>
+            </a>
+          </div>
+
+          <div class="project-tags">
+            <span class="project-tag">SolidWorks</span>
+            <span class="project-tag">3D 打印</span>
+            <span class="project-tag">SLA/FDM</span>
+            <span class="project-tag">飞行器设计</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img"><img src="./images/project_stock.png" alt="A股历史行情分析工具"></div>
+        <div class="project-body">
+          <h3>A 股历史行情分析工具</h3>
+          <p>基于 AI 平台独立开发 A 股历史行情查询工具，支持输入股票代码查询近 250 日最高/最低价及意向价格历史命中概率。全程主导需求定义与 AI 协作开发，对 AI 生成代码进行源码级审查，形成可复用的 AI 代码审查规范。</p>
+
+          <div class="trace-gallery">
+            <a href="./images/stock_main_ui.png" target="_blank" rel="noopener" title="A股调查器主界面">
+              <img src="./images/stock_main_ui.png" alt="主界面">
+              <span class="trace-badge">主界面</span>
+            </a>
+            <a href="./images/stock_price_distribution.png" target="_blank" rel="noopener" title="价格分布与占比">
+              <img src="./images/stock_price_distribution.png" alt="价格分布">
+              <span class="trace-badge">价格分布</span>
+            </a>
+            <a href="./images/stock_zongshen.png" target="_blank" rel="noopener" title="宗申动力查询结果">
+              <img src="./images/stock_zongshen.png" alt="查询结果">
+              <span class="trace-badge">查询结果</span>
+            </a>
+            <a href="./images/stock_file_structure.png" target="_blank" rel="noopener" title="项目文件结构">
+              <img src="./images/stock_file_structure.png" alt="文件结构">
+              <span class="trace-badge">结构</span>
+            </a>
+            <a href="./images/stock_readme.png" target="_blank" rel="noopener" title="README 文档">
+              <img src="./images/stock_readme.png" alt="README">
+              <span class="trace-badge">README</span>
+            </a>
+          </div>
+
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">数据分析</span>
+            <span class="project-tag">AI 协作</span>
+            <span class="project-tag">代码审查</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img"><img src="./images/project_plant.png" alt="挑战杯·智慧植物照明"></div>
+        <div class="project-body">
+          <h3>挑战杯 · 智慧植物照明</h3>
+          <p>参与国内规模最大的大学生学术科技创新竞赛（五位一体智慧植物照明系统），承担项目路演汇报工作。为提升临场能力，主动报名校级演讲比赛专项训练。代表学校赴华南农业大学参加广东省赛，荣获省级银奖。</p>
+
+          <a class="trace-link" href="https://mp.weixin.qq.com/s/74yCKMkiHzPLe3egJrfSHA" target="_blank" rel="noopener">查看省级银奖 公示原文 →</a>
+
+          <div class="project-tags">
+            <span class="project-tag">挑战杯</span>
+            <span class="project-tag">省级银奖</span>
+            <span class="project-tag">路演汇报</span>
+            <span class="project-tag">团队协作</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img"><img src="./images/project_survey.png" alt="CFPS北京大学社会调研"></div>
+        <div class="project-body">
+          <h3>CFPS 北京大学社会调研</h3>
+          <p>加入北京大学 CFPS 全国性社会调研项目，作为 5 人团队核心成员赴广东云浮农村开展入户调查。独立完成 109 份深度问卷，自主总结"经济激励 → 关系切入 → 道德感召"三层说服策略，问卷有效率达 100%。</p>
+
+          <div class="trace-gallery">
+            <a href="./images/survey_moments.jpg" target="_blank" rel="noopener" title="CFPS 调研培训与现场">
+              <img src="./images/survey_moments.jpg" alt="调研现场">
+              <span class="trace-badge">现场</span>
+            </a>
+            <a href="./images/survey_badge.jpg" target="_blank" rel="noopener" title="中国家庭追踪调查 2024 访员证">
+              <img src="./images/survey_badge.jpg" alt="访员证">
+              <span class="trace-badge">访员证</span>
+            </a>
+          </div>
+
+          <div class="project-tags">
+            <span class="project-tag">入户调研</span>
+            <span class="project-tag">沟通策略</span>
+            <span class="project-tag">田野调查</span>
+            <span class="project-tag">北京大学</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 联系方式 -->
+<section class="section fade-in" id="contact">
+  <div class="container">
+    <h2 class="section-title">联系方式</h2>
+    <p class="section-subtitle">期待与你的交流与合作</p>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:z2080074914@qq.com">
+        <div class="contact-icon email">&#9993;</div>
+        <div class="contact-info">
+          <div class="label">电子邮箱</div>
+          <div class="value">z2080074914@qq.com</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-icon phone">&#9742;</div>
+        <div class="contact-info">
+          <div class="label">电话</div>
+          <div class="value">158-1598-1051</div>
+        </div>
+      </div>
+      <a class="contact-item" href="https://github.com/mounttais/B-" target="_blank" rel="noopener">
+        <div class="contact-icon github">&#9901;</div>
+        <div class="contact-info">
+          <div class="label">GitHub</div>
+          <div class="value">github.com/mounttais/B-</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-icon wechat">&#128172;</div>
+        <div class="contact-info">
+          <div class="label">微信</div>
+          <div class="value">15815981051</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  &copy; 2026 周泰山 &middot; All Rights Reserved
+</footer>
+
+<script>
+  // 导航栏滚动效果
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // 移动端菜单切换
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // 滚动淡入动画
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // 导航平滑滚动（处理 fixed navbar 偏移）
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const offset = navbar.offsetHeight + 16;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
