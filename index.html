@@ -570,6 +570,7 @@
 <!-- 页脚 -->
 <footer class="footer">
   &copy; 2026 周泰山 &middot; All Rights Reserved
+  <span style="display:block;margin-top:6px;font-size:.72rem;opacity:.55;">本站使用匿名访问统计以改善体验</span>
 </footer>
 
 <script>
@@ -606,6 +607,55 @@
       }
     });
   });
+</script>
+
+<!-- 访客统计上报（静默、无感） -->
+<script>
+(function () {
+  var TRACK_URL = '/api/track';
+  var sessionId;
+  try { sessionId = localStorage.getItem('sid'); } catch (e) {}
+  if (!sessionId) {
+    sessionId = (crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : 'sid-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem('sid', sessionId); } catch (e) {}
+  }
+
+  function send(type) {
+    var payload = {
+      type: type,
+      sessionId: sessionId,
+      path: location.pathname,
+      ref: document.referrer,
+      ts: Date.now()
+    };
+    try {
+      navigator.sendBeacon && navigator.sendBeacon(TRACK_URL, JSON.stringify(payload));
+    } catch (e) {
+      try {
+        fetch(TRACK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e2) {}
+    }
+  }
+
+  // 进入页面
+  send('enter');
+  // 每 30 秒心跳，用于计算停留时长
+  setInterval(function () { send('beat'); }, 30000);
+  // 切到后台/回来
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) send('leave');
+    else send('enter');
+  });
+  // 关闭/跳走
+  window.addEventListener('beforeunload', function () { send('leave'); });
+})();
 </script>
 
 </body>

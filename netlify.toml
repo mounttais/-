@@ -1,0 +1,15 @@
+[build]
+  functions = "netlify/functions"
+
+# 上报接口重定向到 Netlify Function
+[[redirects]]
+  from = "/api/track"
+  to = "/.netlify/functions/track"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/stats"
+  to = "/.netlify/functions/stats"
+  status = 200
+  force = true
